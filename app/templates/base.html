@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Comparador de Precios</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0d6efd;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #212529;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <nav class="navbar navbar-light bg-white shadow-sm">
+        <div class="container text-center">
+            <span class="logo mx-auto">📊 Comparador de Precios</span>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <div class="container mt-5">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Control de Precios - Argentina</p>
+        <p>Diseñado por Danny Ramirez Dev & Consultoria</p>
+        <p>pildorasdepython@gmail.com</p>
+    </footer>
+
+</body>
+</html>

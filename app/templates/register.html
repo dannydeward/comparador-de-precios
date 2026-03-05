@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registro</title>
+</head>
+<body>
+    <h2>Registro</h2>
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Usuario" required><br><br>
+
+        <input type="email" name="email" placeholder="Email" required><br><br>
+
+        <input type="password" name="password" placeholder="Contraseña" required><br><br>
+
+        <!-- PROVINCIA -->
+        <select name="provincia" required>
+            <option value="">Seleccionar provincia</option>
+            <option>Buenos Aires</option>
+            <option>CABA</option>
+            <option>Catamarca</option>
+            <option>Chaco</option>
+            <option>Chubut</option>
+            <option>Córdoba</option>
+            <option>Corrientes</option>
+            <option>Entre Ríos</option>
+            <option>Formosa</option>
+            <option>Jujuy</option>
+            <option>La Pampa</option>
+            <option>La Rioja</option>
+            <option>Mendoza</option>
+            <option>Misiones</option>
+            <option>Neuquén</option>
+            <option>Río Negro</option>
+            <option>Salta</option>
+            <option>San Juan</option>
+            <option>San Luis</option>
+            <option>Santa Cruz</option>
+            <option>Santa Fe</option>
+            <option>Santiago del Estero</option>
+            <option>Tierra del Fuego</option>
+            <option>Tucumán</option>
+        </select><br><br>
+
+        <button type="submit">Registrarse</button>
+    </form>
+
+    <br>
+    <a href="/login">Ir al login</a>
+</body>
+</html>
+
+{% endblock %}

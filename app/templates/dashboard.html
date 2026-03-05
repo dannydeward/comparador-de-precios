@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Bienvenido {{ current_user.username }}</h2>
+
+<!-- 🔹 FORMULARIO GET -->
+<form method="GET" action="{{ url_for('dashboard.dashboard') }}">
+    
+    <label>Mes:</label>
+    <select name="mes">
+        {% for m in [
+            '2026-01','2026-02','2026-03','2026-04',
+            '2026-05','2026-06','2026-07','2026-08',
+            '2026-09','2026-10','2026-11','2026-12'
+        ] %}
+            <option value="{{ m }}" {% if mes == m %}selected{% endif %}>
+                {{ m }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Comparar con mes:</label>
+    <select name="mes2">
+        <option value="">-- No comparar --</option>
+        {% for m in [
+            '2026-01','2026-02','2026-03','2026-04',
+            '2026-05','2026-06','2026-07','2026-08',
+            '2026-09','2026-10','2026-11','2026-12'
+        ] %}
+            <option value="{{ m }}" {% if mes2 == m %}selected{% endif %}>
+                {{ m }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label>Comercio:</label>
+    <select name="comercio">
+        {% for comercio_item in comercios %}
+            <option value="{{ comercio_item.id }}"
+                {% if comercio and comercio|int == comercio_item.id %}selected{% endif %}>
+                {{ comercio_item.nombre }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <button type="submit">Cargar precios</button>
+</form>
+
+<hr>
+
+<!-- 🔹 SOLO MOSTRAR CARGA SI NO HAY COMPARACIÓN -->
+{% if productos and not mes2 %}
+
+<form method="POST" action="{{ url_for('dashboard.guardar_precios') }}">
+
+    <input type="hidden" name="mes" value="{{ mes }}">
+    <input type="hidden" name="comercio" value="{{ comercio }}">
+
+    <!-- 🔥 SELECTOR DE CATEGORÍA -->
+    <label>Seleccionar categoría:</label>
+    <select id="categoriaSelect" onchange="mostrarCategoria()">
+        <option value="">Elegir categoría</option>
+        {% for categoria in productos_por_categoria.keys() %}
+            <option value="{{ categoria|replace(' ', '_') }}">
+                {{ categoria }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <!-- 🔹 BLOQUES POR CATEGORÍA -->
+    {% for categoria, lista in productos_por_categoria.items() %}
+        <div class="categoria-bloque"
+             id="cat-{{ categoria|replace(' ', '_') }}"
+             style="display:none; border:1px solid #ccc; padding:15px; margin-bottom:15px;">
+
+            <h3>{{ categoria }}</h3>
+
+            {% for producto in lista %}
+                <label>{{ producto.nombre }}</label>
+                <input 
+                    type="number" 
+                    step="0.01" 
+                    name="precio_{{ producto.id }}"
+                    value="{{ precios_dict.get(producto.id, '') }}"
+                >
+                <br><br>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    <button class="btn btn-primary w-100">Ingresar</button>
+
+    <br><br>
+    <h3>Total del mes: $ {{ "%.2f"|format(total_mes) }}</h3>
+
+</form>
+{% endif %}
+
+<!-- 🔵 TABLA DE COMPARACIÓN (SOLO ESTO SI HAY MES2) -->
+{% if mes2 and comparacion %}
+    <h2>Comparación {{ mes }} vs {{ mes2 }}</h2>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Producto</th>
+            <th>{{ mes }}</th>
+            <th>{{ mes2 }}</th>
+            <th>Diferencia</th>
+            <th>%</th>
+        </tr>
+        {% for item in comparacion %}
+        <tr>
+            <td>{{ item.producto }}</td>
+            <td>{{ item.precio1 }}</td>
+            <td>{{ item.precio2 }}</td>
+            <td>{{ item.diferencia }}</td>
+            <td>{{ "%.2f"|format(item.porcentaje) }} %</td>
+        </tr>
+        {% endfor %}
+
+        <tr>
+            <td><strong>TOTAL</strong></td>
+            <td>{{ total_mes }}</td>
+            <td>{{ total_mes2 }}</td>
+            <td>{{ total_mes - total_mes2 }}</td>
+            <td></td>
+        </tr>
+    </table>
+{% endif %}
+
+<br>
+<a href="{{ url_for('auth.logout') }}">Cerrar sesión</a>
+
+<!-- 🔥 JAVASCRIPT -->
+<script>
+function mostrarCategoria() {
+    var seleccion = document.getElementById("categoriaSelect").value;
+    var bloques = document.getElementsByClassName("categoria-bloque");
+
+    for (var i = 0; i < bloques.length; i++) {
+        bloques[i].style.display = "none";
+    }
+
+    if (seleccion) {
+        document.getElementById("cat-" + seleccion).style.display = "block";
+    }
+}
+</script>
+
+{% endblock %}
